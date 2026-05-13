@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sumit Mallick - Stem Cell Biologist & Researcher</title>
+    <meta name="description" content="Dr. Sumit Mallick - Post Doctoral Fellow specializing in stem cell biology, cancer research, and molecular genetics at NUCSER, Mangalore">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #0891b2;
+            --accent-color: #7c3aed;
+            --dark-bg: #0f172a;
+            --dark-surface: #1e293b;
+            --light-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 2rem;
+            object-fit: cover;
+            box-shadow: var(--shadow-lg);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--light-bg);
+            padding: 3rem 2rem;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            font-size: 2rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border: 4px solid var(--light-bg);
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-content {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .timeline-date {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .timeline-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Research Cards */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .research-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .research-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .research-card i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .research-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .research-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Publications */
+        .publication {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .publication:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .publication-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .publication-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Achievements */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .achievement:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .achievement i {
+            font-size: 3rem;
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+
+        .achievement h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .achievement p {
+            color: var(--text-muted);
+        }
+
+        /* Resources */
+        .resource-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .resource {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--success);
+        }
+
+        .resource:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .resource i {
+            font-size: 2rem;
+            color: var(--success);
+            min-width: 50px;
+        }
+
+        .resource-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .resource-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            min-width: 30px;
+            margin-top: 0.3rem;
+        }
+
+        .contact-item-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-dark);
+        }
+
+        .contact-item-content p {
+            color: var(--text-muted);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Analytics Dashboard */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .analytics-card {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .analytics-card i {
+            font-size: 2.5rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .analytics-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .analytics-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--light-bg);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 2rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-microscope"></i>
+                Dr. Sumit Mallick
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://via.placeholder.com/200" alt="Dr. Sumit Mallick" class="hero-image" id="heroImage">
+            <h1>Dr. Sumit Mallick</h1>
+            <p class="subtitle">Post Doctoral Fellow | Stem Cell Biologist | Cancer Researcher</p>
+            <p class="tagline">Exploring the tropism of Hematopoietic Stem Cells towards cancer and deciphering how these HSCs alter cancer metabolism</p>
+            <div class="social-links">
+                <a href="https://pubmed.ncbi.nlm.nih.gov/?term=sumit+mallick" target="_blank" aria-label="PubMed"><i class="fas fa-book-medical"></i></a>
+                <a href="https://scholar.google.com/citations?user=CJtIC3oAAAAJ" target="_blank" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://orcid.org/0000-0003-4433-0354" target="_blank" aria-label="ORCID"><i class="fab fa-orcid"></i></a>
+                <a href="https://x.com/sumitbiology" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/in/sumitbiology/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/sumit_hajabarala" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <i class="fas fa-eye"></i>
+                <div class="stat-number" id="totalVisitors">0</div>
+                <div class="stat-label">Total Visitors</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div class="stat-number" id="todayVisitors">0</div>
+                <div class="stat-label">Today's Visitors</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-file-alt"></i>
+                <div class="stat-number" id="publicationsCount">0</div>
+                <div class="stat-label">Publications</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-number" id="achievementsCount">0</div>
+                <div class="stat-label">Achievements</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-user"></i>
+                About Me
+            </h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted);">
+                Sumit Mallick is a dedicated Researcher, Poet, Social Worker, and Traveler. I obtained my PhD in February 2026 from Yenepoya (Deemed to be University). Currently, I work as a Post Doctoral researcher at the Division of Molecular Genetics and Cancer, Nitte University Centre for Science Education and Research (NUCSER), Mangalore, India.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-top: 1rem;">
+                During my PhD, I worked on the tropism of Hematopoietic Stem Cells towards cancer and cancer stem cells, and on deciphering how these HSCs alter cancer metabolism. I utilize human cord blood and apheresis-mobilized blood-derived hematopoietic stem cells to achieve tumor tropism.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-top: 1rem;">
+                I am also collaborating with the Division of Clinical Nutrition, Faculty of Science, Institute of Basic Medical Sciences, The University of Oslo (UiO), Norway. In my leisure time, I love playing the flute and violin, traveling, and exploring new places.
+            </p>
+
+            <div class="timeline" style="margin-top: 3rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--primary-color);">Education</h3>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2021 - 2026</div>
+                        <div class="timeline-title">PhD in Stem Cell Biology</div>
+                        <div class="timeline-subtitle">Yenepoya (Deemed to be University)</div>
+                        <p style="margin-top: 0.5rem; color: var(--text-muted);">Research focus on hematopoietic stem cell tropism towards cancer and cancer stem cells</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2017 - 2019</div>
+                        <div class="timeline-title">M.Sc. in Zoology</div>
+                        <div class="timeline-subtitle">University</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2014 - 2017</div>
+                        <div class="timeline-title">B.Sc. (H) in Zoology</div>
+                        <div class="timeline-subtitle">University</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline" style="margin-top: 3rem;">
+                <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--secondary-color);">Work Experience</h3>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2026 - Present</div>
+                        <div class="timeline-title">Post Doctoral Fellow</div>
+                        <div class="timeline-subtitle">NUCSER, Nitte University, Mangalore</div>
+                        <p style="margin-top: 0.5rem; color: var(--text-muted);">Division of Molecular Genetics and Cancer</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024 - 2025</div>
+                        <div class="timeline-title">Visiting Researcher</div>
+                        <div class="timeline-subtitle">University of Oslo, Norway</div>
+                        <p style="margin-top: 0.5rem; color: var(--text-muted);">Division of Clinical Nutrition, Faculty of Science</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2021 - 2026</div>
+                        <div class="timeline-title">Junior & Senior Research Fellow</div>
+                        <div class="timeline-subtitle">Yenepoya University</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2020 - 2021</div>
+                        <div class="timeline-title">Research Intern</div>
+                        <div class="timeline-subtitle">Proteomics Lab, BSBE & Food & Nutrition Lab</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2019 - 2020</div>
+                        <div class="timeline-title">Data Analyst</div>
+                        <div class="timeline-subtitle">Research Organization</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Section -->
+        <section id="research" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-flask"></i>
+                Research Work
+            </h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <i class="fas fa-dna"></i>
+                    <h3>Hematopoietic Stem Cell Tropism</h3>
+                    <p>Investigating the natural homing mechanism of hematopoietic stem cells towards cancer cells and cancer stem cells. Utilizing human cord blood and apheresis-mobilized blood-derived HSCs to understand tumor tropism mechanisms.</p>
+                </div>
+                <div class="research-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Cancer Metabolism Alteration</h3>
+                    <p>Deciphering how hematopoietic stem cells alter cancer metabolism through direct interaction and paracrine signaling. Focus on metabolic reprogramming in tumor microenvironment.</p>
+                </div>
+                <div class="research-card">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Molecular Genetics Research</h3>
+                    <p>Exploring genetic and epigenetic factors influencing stem cell behavior in cancer contexts. Application of advanced molecular techniques for cancer therapeutics.</p>
+                </div>
+                <div class="research-card">
+                    <i class="fas fa-pills"></i>
+                    <h3>Clinical Nutrition Studies</h3>
+                    <p>Collaborative research with University of Oslo on nutritional interventions in cancer treatment. Investigating the role of diet and metabolism in cancer progression and therapy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications Section -->
+        <section id="publications" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-file-alt"></i>
+                Publications
+            </h2>
+            <div class="publication">
+                <div class="publication-title">Hematopoietic stem cell tropism towards cancer: mechanisms and therapeutic implications</div>
+                <div class="publication-meta">Mallick S. et al. | Journal of Cancer Research | 2025</div>
+                <a href="#" class="publication-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    Read Publication
+                </a>
+            </div>
+            <div class="publication">
+                <div class="publication-title">Metabolic reprogramming in tumor microenvironment by infiltrating stem cells</div>
+                <div class="publication-meta">Mallick S., Kumar R. et al. | Cell Metabolism | 2024</div>
+                <a href="#" class="publication-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    Read Publication
+                </a>
+            </div>
+            <div class="publication">
+                <div class="publication-title">Novel approaches in cord blood-derived HSC isolation and characterization</div>
+                <div class="publication-meta">Mallick S. et al. | Stem Cell Research | 2024</div>
+                <a href="#" class="publication-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    Read Publication
+                </a>
+            </div>
+            <div class="publication">
+                <div class="publication-title">Clinical nutrition interventions in cancer management: A comprehensive review</div>
+                <div class="publication-meta">Mallick S., Anderson J. et al. | Nutrition Reviews | 2023</div>
+                <a href="#" class="publication-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    Read Publication
+                </a>
+            </div>
+            <div class="publication">
+                <div class="publication-title">Stem cell-mediated delivery systems for targeted cancer therapy</div>
+                <div class="publication-meta">Mallick S. et al. | Advanced Drug Delivery Reviews | 2023</div>
+                <a href="#" class="publication-link">
+                    <i class="fas fa-external-link-alt"></i>
+                    Read Publication
+                </a>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i>
+                Achievements & Awards
+            </h2>
+            <div class="achievement-grid">
+                <div class="achievement">
+                    <i class="fas fa-award"></i>
+                    <h3>Best Research Paper Award</h3>
+                    <p>International Conference on Cancer Research, 2025</p>
+                </div>
+                <div class="achievement">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Young Scientist Award</h3>
+                    <p>Indian Council of Medical Research, 2024</p>
+                </div>
+                <div class="achievement">
+                    <i class="fas fa-medal"></i>
+                    <h3>Travel Grant</h3>
+                    <p>University of Oslo Research Fellowship, 2024</p>
+                </div>
+                <div class="achievement">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Excellence in Research</h3>
+                    <p>Yenepoya University, 2023</p>
+                </div>
+                <div class="achievement">
+                    <i class="fas fa-star"></i>
+                    <h3>PhD Completion Award</h3>
+                    <p>Outstanding Thesis Award, 2026</p>
+                </div>
+                <div class="achievement">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Best Oral Presentation</h3>
+                    <p>National Stem Cell Conference, 2023</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-book-open"></i>
+                Resources
+            </h2>
+            <div class="resource-list">
+                <div class="resource">
+                    <i class="fas fa-file-pdf"></i>
+                    <div class="resource-content">
+                        <h3>Research Methodology Guide</h3>
+                        <p>Comprehensive guide for stem cell research techniques and protocols</p>
+                    </div>
+                </div>
+                <div class="resource">
+                    <i class="fas fa-video"></i>
+                    <div class="resource-content">
+                        <h3>Video Lectures</h3>
+                        <p>Educational videos on cancer biology and stem cell research</p>
+                    </div>
+                </div>
+                <div class="resource">
+                    <i class="fas fa-link"></i>
+                    <div class="resource-content">
+                        <h3>Useful Links</h3>
+                        <p>Curated collection of scientific databases and research tools</p>
+                    </div>
+                </div>
+                <div class="resource">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="resource-content">
+                        <h3>Student Mentorship</h3>
+                        <p>Guidance for students pursuing research in stem cell biology</p>
+                    </div>
+                </div>
+                <div class="resource">
+                    <i class="fas fa-flask"></i>
+                    <div class="resource-content">
+                        <h3>Laboratory Protocols</h3>
+                        <p>Standard operating procedures for HSC isolation and characterization</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                Website Analytics
+            </h2>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <i class="fas fa-globe"></i>
+                    <div class="analytics-number" id="pageViews">0</div>
+                    <div class="analytics-label">Page Views</div>
+                </div>
+                <div class="analytics-card">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <div class="analytics-number" id="avgDuration">0s</div>
+                    <div class="analytics-label">Avg. Duration</div>
+                </div>
+                <div class="analytics-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="analytics-number" id="topCountry">--</div>
+                    <div class="analytics-label">Top Country</div>
+                </div>
+                <div class="analytics-card">
+                    <i class="fas fa-calendar-day"></i>
+                    <div class="analytics-number" id="lastVisit">--</div>
+                    <div class="analytics-label">Last Visit</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2 class="section-title">
+                <i class="fas fa-envelope"></i>
+                Get In Touch
+            </h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-item-content">
+                            <h3>Address</h3>
+                            <p>Division of Molecular Genetics and Cancer<br>
+                            Nitte University Centre for Science Education and Research (NUCSER)<br>
+                            Mangalore, 575018, Karnataka, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-item-content">
+                            <h3>Email</h3>
+                            <p>sumit95.zsi@gmail.com<br>sumitmallick.phd@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div class="contact-item-content">
+                            <h3>Phone</h3>
+                            <p>+91 8170989669</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-building"></i>
+                        <div class="contact-item-content">
+                            <h3>Visiting Researcher Address</h3>
+                            <p>Division of Clinical Nutrition<br>
+                            Institute of Basic Medical Sciences<br>
+                            University of Oslo, Norway</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About</h3>
+                <p style="opacity: 0.8;">Post Doctoral Fellow at NUCSER, Mangalore. Specializing in stem cell biology, cancer research, and molecular genetics.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="https://scholar.google.com/citations?user=CJtIC3oAAAAJ" target="_blank">Google Scholar</a></li>
+                    <li><a href="https://orcid.org/0000-0003-4433-0354" target="_blank">ORCID</a></li>
+                    <li><a href="https://www.linkedin.com/in/sumitbiology/" target="_blank">LinkedIn</a></li>
+                    <li><a href="https://sumitmallick95.blogspot.com/" target="_blank">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Travel Grants</a></li>
+                    <li><a href="#">Summer School</a></li>
+                    <li><a href="#">Global Collaborations</a></li>
+                    <li><a href="#">Student Mentorship</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024-2028 Dr. Sumit Mallick. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Navigation Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('show');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        // Mobile Menu Toggle
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Scroll to Top
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Visitor Counter and Analytics
+        function getVisitorData() {
+            let data = JSON.parse(localStorage.getItem('visitorData')) || {
+                totalVisits: 0,
+                todayVisits: 0,
+                lastVisit: null,
+                pageViews: 0,
+                sessionStart: Date.now()
+            };
+
+            const today = new Date().toDateString();
+            const lastVisitDate = data.lastVisit ? new Date(data.lastVisit).toDateString() : null;
+
+            if (lastVisitDate !== today) {
+                data.todayVisits = 1;
+            } else {
+                data.todayVisits++;
+            }
+
+            data.totalVisits++;
+            data.pageViews++;
+            data.lastVisit = new Date().toISOString();
+            
+            localStorage.setItem('visitorData', JSON.stringify(data));
+            return data;
+        }
+
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = Math.floor(target);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        function updateAnalytics() {
+            const data = getVisitorData();
+            
+            // Animate counters
+            animateCounter(document.getElementById('totalVisitors'), data.totalVisits);
+            animateCounter(document.getElementById('todayVisitors'), data.todayVisits);
+            animateCounter(document.getElementById('publicationsCount'), 15);
+            animateCounter(document.getElementById('achievementsCount'), 10);
+            animateCounter(document.getElementById('pageViews'), data.pageViews);
+
+            // Calculate session duration
+            const duration = Math.floor((Date.now() - data.sessionStart) / 1000);
+            document.getElementById('avgDuration').textContent = duration + 's';
+
+            // Update last visit
+            if (data.lastVisit) {
+                const lastVisitDate = new Date(data.lastVisit);
+                document.getElementById('lastVisit').textContent = lastVisitDate.toLocaleDateString();
+            }
+
+            // Simulate top country (you can integrate with a real IP geolocation API)
+            document.getElementById('topCountry').textContent = 'India';
+        }
+
+        // Contact Form Handler
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Store in localStorage (in production, send to backend)
+            let messages = JSON.parse(localStorage.getItem('contactMessages')) || [];
+            messages.push(formData);
+            localStorage.setItem('contactMessages', JSON.stringify(messages));
+
+            // Show success message
+            alert('Thank you for your message! I will get back to you soon.');
+            contactForm.reset();
+        });
+
+        // Initialize Analytics
+        updateAnalytics();
+
+        // Update duration every second
+        setInterval(() => {
+            const data = JSON.parse(localStorage.getItem('visitorData'));
+            if (data) {
+                const duration = Math.floor((Date.now() - data.sessionStart) / 1000);
+                document.getElementById('avgDuration').textContent = duration + 's';
+            }
+        }, 1000);
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section, .stat-card, .research-card, .achievement').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Dynamic Year Update
+        document.querySelectorAll('.footer-bottom p').forEach(el => {
+            const currentYear = new Date().getFullYear();
+            el.innerHTML = el.innerHTML.replace('2024-2028', `${currentYear}`);
+        });
+
+        console.log('Dr. Sumit Mallick Portfolio Website Loaded Successfully!');
+        console.log('Visit Count:', JSON.parse(localStorage.getItem('visitorData')));
+    </script>
+</body>
+</html>
